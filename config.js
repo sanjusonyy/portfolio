@@ -12,10 +12,10 @@ window.CONFIG = {
     title: "Performance Marketing Manager",
     positioning: "Performance Marketing | Google Ads | GA4 | SEO | E-commerce | Digital Growth",
     location: "New Delhi, India",
-    email: "sanjusonyy@gmail.com",
+    email: "sanjjeevkr@gmail.com",
     phone: "+91 8178440551",
-    linkedin: "https://www.linkedin.com/in/sanjeevkumar-odmm",
-    linkedinDisplay: "linkedin.com/in/sanjeevkumar-odmm",
+    linkedin: "https://www.linkedin.com/in/sanjeevkumar-performance-marketing",
+    linkedinDisplay: "linkedin.com/in/sanjeevkumar-performance-marketing",
     experienceYears: "10+ years",
     tagline: "I turn marketing data into measurable business growth.",
     alternativeStatement: "Driving Digital Growth Through Data, Strategy & Performance.",
@@ -63,7 +63,7 @@ window.CONFIG = {
 
       // ── EXPERIENCE (Clip 3) ──
       { t: [7.34, 9.80],  h: 1.0, id: "experience", label: "Experience" },
-      { t: [9.80, 9.80],  h: 2.6, isHold: true },   // Hold: seated on white chair, 7-job timeline active
+      { t: [9.80, 9.80],  h: 2.6, isHold: true },   // Hold: seated on white chair, 8-job timeline active
       { t: [9.80, 11.01], h: 0.5 },
 
       // ── WORK (Clip 4) ──
@@ -108,21 +108,21 @@ window.CONFIG = {
     heading: "ABOUT ME",
     mainTitle: "I BUILD DIGITAL GROWTH THAT DELIVERS RESULTS.",
     introParagraphs: [
-      "I am a Performance Marketing professional with 10+ years of experience in digital advertising, search engine optimisation, marketing analytics and e-commerce.",
-      "I specialise in planning and managing performance-driven campaigns across Google Ads and Meta Ads, improving organic search visibility, implementing advanced conversion tracking and analysing customer journeys to identify opportunities for business growth.",
-      "My approach combines strategic thinking, creative execution and data-driven decision-making. I focus not just on generating leads, but on understanding lead quality, acquisition costs and actual business revenue.",
+      "I have been in digital marketing since 2015. Today I run online marketing at Avanta Business Centre, a serviced office and coworking brand in Delhi NCR, where I manage a ₹35L+ annual ad budget, lead a team of 6 and report directly to the CEO.",
+      "What I do best: Google Ads lead generation, conversion tracking, landing pages that convert and a clean line from ad spend to sales. I judge every channel by the qualified leads it brings in, not by clicks.",
+      "In 2018, I ran Google and Facebook ads for a travel company in Shimla, and leads went from 300 to 500 a quarter. It was the first campaign I saw turn into real enquiries, and it is why I stayed in performance marketing.",
       "I have worked across multiple industries, including serviced offices, real estate, healthcare, beauty and e-commerce.",
       "I am currently exploring marketing automation and AI-powered marketing tools."
     ],
     stats: [
-      { value: "10+",   label: "Years of Digital Marketing Experience" },
-      { value: "7",     label: "Delhi NCR Business Locations Managed" },
+      { value: "~125%", label: "Growth in Paid Leads at Avanta (FY 2023-24 to FY 2025-26)" },
+      { value: "~26%",  label: "Lower Cost Per Lead Over the Same Period" },
       { value: "2,900+",label: "CRM Leads Analysed" }
     ],
     statement: "From campaign strategy to conversion tracking, I believe every marketing decision should be backed by data."
   },
 
-  /* ── 5. Professional Experience (7 entries reverse chronological) ─── */
+  /* ── 5. Professional Experience (8 entries reverse chronological) ─── */
   EXPERIENCE: [
     {
       role: "Online Marketing Manager",
@@ -130,90 +130,89 @@ window.CONFIG = {
       location: "New Delhi",
       period: "May 2023 – Present",
       achievements: [
-        "Manage Google Ads campaigns across seven Delhi NCR business centre locations.",
-        "Manage 12 active Search and Performance Max campaigns with a combined daily budget of approximately ₹11,300.",
-        "Audited the advertising account and identified approximately ₹2.5 lakh in wasted advertising spend.",
-        "Restructured the account by consolidating campaigns from 12 to 7 based on cost-per-lead performance.",
-        "Analysed campaign performance across locations and advertising formats.",
+        "Run online marketing for a serviced office and coworking brand across seven Delhi NCR business centre locations.",
+        "Lead a team of 6 across SEO, content, design, social and PPC support, reporting directly to the CEO.",
+        "Manage a ₹35L+ annual ad budget, mostly on Google Ads.",
+        "Grew paid leads by about 125% and cut cost per lead by about 26% (FY 2023-24 to FY 2025-26).",
+        "Audited 60 Google Ads campaigns, moved budget to proven campaigns, restructured the account, cleaned up search terms and changed the bidding strategy.",
+        "Identified approximately ₹2.5 lakh in wasted advertising spend and consolidated campaigns from 12 to 7 based on cost-per-lead performance.",
         "In one 46-day period, the account generated 170 form leads from ₹4.7 lakh in advertising spend.",
-        "Connaught Place Search campaigns achieved a 12.6% CTR and ₹1,805 cost per lead.",
-        "Eros Tower Performance Max achieved ₹1,092 cost per lead.",
-        "Analysed more than 2,900 CRM leads and 600+ opportunities across a full year.",
-        "Identified that the Google PPC channel generated the highest lead volume, while the sales hotline contributed 75% of revenue.",
-        "Implemented JSON-LD structured data across the website.",
-        "Rebuilt blog and location pages for traditional search and AI answer engines.",
-        "Build conversion-focused landing pages using HTML and CSS.",
-        "Manage the marketing team and report campaign performance to leadership for budget decisions."
+        "Connaught Place Search campaigns achieved a 12.6% CTR and ₹1,805 cost per lead; Eros Tower Performance Max achieved ₹1,092 cost per lead.",
+        "Set up conversion tracking, filtered spam leads out of the CRM and started weekly lead quality reviews with sales.",
+        "Analysed 2,900+ CRM leads and 600+ opportunities, showing that Google drives lead volume while the sales hotline contributed 75% of revenue.",
+        "Rolled out JSON-LD structured data across avanta.co.in and rebuilt the location landing pages for Google and AI search (AEO).",
+        "A/B test ad copy and landing page versions.",
+        "Run LinkedIn and Meta for awareness and YouTube for remarketing, and train the team on tools and process."
       ]
     },
     {
       role: "Digital Marketing Specialist",
-      company: "Poppy Seed Communication Pvt Ltd",
+      company: "Poppy Seed Communication",
       location: "Delhi",
-      period: "October 2021 – May 2023",
+      period: "November 2021 – May 2023",
       achievements: [
-        "Led a team of PPC executives managing Google Ads and Facebook Ads for multiple clients.",
-        "Managed end-to-end lead generation campaigns for real estate and healthcare clients.",
-        "Planned landing pages and coordinated with developers.",
-        "Managed e-commerce advertisements, marketplace listings and Shopify stores.",
-        "Improved keyword relevance, on-page SEO and website branding."
+        "Managed 7 to 10 client accounts at a time, with about ₹10L to ₹25L a month in ad spend (est.).",
+        "Ran lead generation for real estate and hospital clients, and ad campaigns plus Amazon, Flipkart and Shopify store work for e-commerce clients.",
+        "Was given more accounts over time and worked on a pitch that won the agency a new client.",
+        "Briefed designers and copywriters on ad creatives and wrote performance reports and recommendations for clients."
       ]
     },
     {
       role: "Digital Marketing Specialist",
-      company: "Berkowits Hair & Skin Clinic",
+      company: "Berkowits Hair & Skin Clinics",
       location: "Delhi",
-      period: "January 2020 – September 2021",
+      period: "January 2020 – October 2021",
       achievements: [
-        "Managed Shopify e-commerce store.",
-        "Managed Amazon and Flipkart seller accounts.",
-        "Ran Google Ads and Facebook Ads for product sales and lead generation.",
-        "Conducted regular SEO audits and website optimisation."
+        "Ran PPC and social campaigns for hair transplant and hair loss treatments and doubled hair transplant leads, from 100 to 200 a year.",
+        "Ran e-commerce for the clinic's hair and care products on Shopify, Amazon and Flipkart and improved ROAS from 1.2x to 2x.",
+        "Ran YouTube campaigns and tracked social, web and campaign performance to improve conversion rates."
       ]
     },
     {
       role: "Digital Marketing Executive",
-      company: "FirstGPP Real Estate",
+      company: "First GPP Real Estate",
       location: "Dubai",
       period: "January 2019 – December 2019",
       achievements: [
-        "Built the company's website.",
-        "Managed SEO and PPC campaigns.",
-        "Executed email marketing activities.",
-        "Generated leads through digital marketing channels."
+        "Generated property buyer and investor leads through PPC, SEO and social media.",
+        "Built and managed the company website on WordPress, with regular SEO audits and site speed improvements.",
+        "Ran email campaigns on Mailchimp and HubSpot."
       ]
     },
     {
-      role: "SEO Executive",
+      role: "Digital Marketing Executive",
       company: "Himalayan Trips LLP",
       location: "Shimla",
-      period: "January 2018 – January 2019",
+      period: "July 2018 – January 2019",
       achievements: [
-        "Led a small digital marketing team.",
-        "Planned weekly and monthly budgets, tasks and content calendars.",
-        "Managed WordPress websites.",
-        "Executed Facebook and Google Ads campaigns.",
-        "Managed SEO and link-building activities."
+        "Ran Google Ads and Facebook lead generation for tour packages and grew leads from 300 to 500 a quarter.",
+        "Reviewed lead quality with the sales team and tightened targeting based on their feedback.",
+        "Ran YouTube campaigns and managed social media, the WordPress site, landing pages, on-page SEO and link building."
       ]
     },
     {
-      role: "Digital Marketing Executive (Freelance)",
-      company: "Muviman / Spotflix",
+      role: "Digital Marketing Executive",
+      company: "Spotflik",
+      location: "Delhi",
+      period: "February 2018 – June 2018",
+      achievements: []
+    },
+    {
+      role: "Freelance Digital Marketer",
+      company: "Self-employed",
       location: "Delhi",
       period: "January 2017 – January 2018",
       achievements: [
-        "Promoted mobile applications using Google Ads and Facebook advertising.",
-        "Managed SEO and link-building campaigns."
+        "Digital marketing for small businesses."
       ]
     },
     {
-      role: "Online Marketing Executive",
+      role: "Online Media Consultant",
       company: "Vivo Infosys Pvt Ltd",
       location: "Delhi",
       period: "July 2015 – December 2016",
       achievements: [
-        "Managed the company website and social media channels.",
-        "Handled on-page and off-page SEO."
+        "Managed the company website, social media and on-page and off-page SEO."
       ]
     }
   ],
@@ -226,14 +225,14 @@ window.CONFIG = {
       client: "Avanta Business Centre",
       title: "Reducing Wasted Ad Spend Through Campaign Restructuring",
       challenge: "The advertising account needed better budget allocation and campaign efficiency across multiple high-value Delhi NCR locations.",
-      strategy: "Audited the Google Ads account, identified approximately ₹2.5 lakh in wasted spend, consolidated campaigns from 12 to 7 based on cost-per-lead performance, and focused budget on high-performing clusters.",
+      strategy: "Audited 60 Google Ads campaigns, identified approximately ₹2.5 lakh in wasted spend, consolidated campaigns from 12 to 7 based on cost-per-lead performance, and focused budget on high-performing clusters.",
       results: [
-        { metric: "12 → 7", label: "Campaigns Consolidated" },
-        { metric: "₹2.5 Lakh", label: "Wasted Spend Identified" },
-        { metric: "170 Leads", label: "Form Leads in 46 Days" },
-        { metric: "₹4.7 Lakh", label: "Spend in Audit Period" }
+        { metric: "~125%", label: "Growth in Paid Leads" },
+        { metric: "~26%", label: "Lower Cost Per Lead" },
+        { metric: "60", label: "Campaigns Audited" },
+        { metric: "₹2.5 Lakh", label: "Wasted Spend Identified" }
       ],
-      periodNote: "Campaign period results over 46 days"
+      periodNote: "Lead and cost-per-lead results: FY 2023-24 to FY 2025-26"
     },
     {
       id: "proj-2",
@@ -250,9 +249,7 @@ window.CONFIG = {
       ],
       chartData: [
         { location: "Connaught Place (Search)", ctr: "12.6%", cpl: "₹1,805", type: "Search" },
-        { location: "Eros Tower (PMax)", ctr: "High Conv.", cpl: "₹1,092", type: "PMax" },
-        { location: "Nehru Place", ctr: "9.4%", cpl: "₹1,940", type: "Search" },
-        { location: "Aerocity", ctr: "11.1%", cpl: "₹2,150", type: "PMax" }
+        { location: "Eros Tower (PMax)", ctr: "High Conv.", cpl: "₹1,092", type: "PMax" }
       ],
       periodNote: "Results from specific campaign period, not lifetime results."
     },
@@ -295,10 +292,10 @@ window.CONFIG = {
       challenge: "Scaling multi-channel retail across direct-to-consumer storefronts and major e-commerce marketplaces simultaneously.",
       strategy: "Integrated Shopify store administration with Amazon Seller Central and Flipkart marketplace accounts. Synchronised Google Ads product campaigns and Meta paid social.",
       results: [
-        { metric: "Shopify", label: "Store Management" },
-        { metric: "Marketplaces", label: "Amazon & Flipkart" },
-        { metric: "Omnichannel", label: "Google & Meta Ads" },
-        { metric: "SEO", label: "Product Listing Optimisation" }
+        { metric: "1.2x → 2x", label: "E-commerce ROAS (Berkowits)" },
+        { metric: "100 → 200", label: "Hair Transplant Leads a Year (Berkowits)" },
+        { metric: "7 to 10", label: "Client Accounts at a Time (Poppy Seed)" },
+        { metric: "3 Platforms", label: "Shopify, Amazon & Flipkart" }
       ],
       periodNote: "Multi-client e-commerce operations"
     }
@@ -320,6 +317,7 @@ window.CONFIG = {
         "Instagram Ads",
         "LinkedIn Ads",
         "Amazon Ads",
+        "YouTube Ads",
         "Bid Management",
         "Budget Optimisation",
         "Keyword Management",
@@ -356,6 +354,8 @@ window.CONFIG = {
         "Conversion Rate Optimisation (CRO)",
         "Off-Page SEO",
         "SEO Audits",
+        "AI Search Optimisation (AEO)",
+        "A/B Testing",
         "Link Building"
       ]
     },
@@ -392,11 +392,11 @@ window.CONFIG = {
   EDUCATION: [
     {
       degree: "Master of Computer Applications (MCA)",
-      institution: "Chandigarh University"
+      institution: "Chandigarh University (June 2024 – April 2026)"
     },
     {
-      degree: "Bachelor of Computer Applications (BCA)",
-      institution: "JECRC University, Jaipur"
+      degree: "Bachelor of Computer Applications (BCA), Computer Science",
+      institution: "Jaipur Engineering College and Research Centre (JECRC)"
     }
   ],
 
@@ -415,6 +415,10 @@ window.CONFIG = {
       name: "Certified Digital Marketing Consultant",
       issuer: "Digiperform, Delhi",
       badge: "Consultant"
+    },
+    {
+      name: "Certified Digital Marketing Executive",
+      badge: "Executive"
     }
   ],
 
@@ -432,9 +436,9 @@ window.CONFIG = {
     supportingText: "Have a marketing challenge, a growth opportunity or an interesting project?\nLet's connect and explore how data-driven marketing can deliver meaningful results.",
     cta: "Connect With Me",
     cards: [
-      { type: "Email", value: "sanjusonyy@gmail.com", href: "mailto:sanjusonyy@gmail.com", icon: "email" },
+      { type: "Email", value: "sanjjeevkr@gmail.com", href: "mailto:sanjjeevkr@gmail.com", icon: "email" },
       { type: "Phone", value: "+91 8178440551", href: "tel:+918178440551", icon: "phone" },
-      { type: "LinkedIn", value: "linkedin.com/in/sanjeevkumar-odmm", href: "https://www.linkedin.com/in/sanjeevkumar-odmm", icon: "linkedin" }
+      { type: "LinkedIn", value: "linkedin.com/in/sanjeevkumar-performance-marketing", href: "https://www.linkedin.com/in/sanjeevkumar-performance-marketing", icon: "linkedin" }
     ]
   }
 };

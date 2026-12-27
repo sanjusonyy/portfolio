@@ -76,7 +76,7 @@ function renderContent() {
       <div class="exp-panel glass">
         <div class="eyebrow">CAREER TIMELINE</div>
         <h2>10+ YEARS PROVEN IMPACT</h2>
-        <p style="margin-bottom: 8px;">Explore 7 leadership and specialist roles across Delhi NCR and international markets.</p>
+        <p style="margin-bottom: 8px;">Explore ${C.EXPERIENCE.length} roles across Delhi NCR and international markets.</p>
         <div class="exp-timeline-wrap">
           ${C.EXPERIENCE.map((exp, idx) => `
             <div class="exp-item">
@@ -189,7 +189,7 @@ function renderContent() {
           <div class="resume-sec-title">Certifications</div>
           <div class="cert-badges">
             ${C.CERTIFICATIONS.map(cert => `
-              <span class="cert-badge">${cert.name} · <em>${cert.issuer}</em></span>
+              <span class="cert-badge">${cert.name}${cert.issuer ? ` · <em>${cert.issuer}</em>` : ''}</span>
             `).join('')}
           </div>
         </div>
