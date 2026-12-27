@@ -29,7 +29,6 @@ const el = {
   video: document.getElementById('film-video'),
   content: document.getElementById('content'),
   scrollHint: document.getElementById('scroll-hint'),
-  amberFrame: document.getElementById('character-amber-frame'),
   navLinks: document.querySelectorAll('.nav-link')
 };
 
@@ -249,6 +248,31 @@ function renderContent() {
           </a>
         </div>
       </div>
+
+      <!-- Résumé sheet held in the character's hands (desktop) -->
+      <aside id="held-resume" aria-label="Résumé summary">
+        <div class="held-scroll">
+          <div class="held-eyebrow">${C.RESUME.title}</div>
+          <div class="held-name">${C.IDENTITY.fullName}</div>
+          <div class="held-role">${C.IDENTITY.title}</div>
+          <div class="held-title">Experience</div>
+          ${C.EXPERIENCE.slice(0, 5).map(exp => `
+            <div class="held-row">
+              <div><strong>${exp.company}</strong><br>${exp.role}</div>
+              <span>${(exp.period.match(/\d{4}|Present/g) || []).filter((y, i, a) => a.indexOf(y) === i).join('–')}</span>
+            </div>
+          `).join('')}
+          <div class="held-row">
+            <div><strong>Earlier roles</strong><br>${C.EXPERIENCE.slice(5).map(exp => exp.company).join(', ')}</div>
+            <span>2015–2018</span>
+          </div>
+          <div class="held-title">Education</div>
+          ${C.EDUCATION.map(edu => `
+            <div class="held-row"><div><strong>${edu.degree}</strong><br>${edu.institution}</div></div>
+          `).join('')}
+        </div>
+        <a href="${C.RESUME.downloadUrl}" class="held-btn" download="Sanjeev_Kumar_Resume.pdf">Download résumé</a>
+      </aside>
     </section>
   `;
 
@@ -381,11 +405,6 @@ function updateActiveSection(y) {
   const pct = maxScroll > 0 ? (y / maxScroll) * 100 : 0;
   el.progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
 
-  // Amber frame highlight in waving scene (contact hold)
-  if (el.amberFrame) {
-    const isWaving = (activeId === 'contact' || state.currentFilmTime >= 20.0);
-    el.amberFrame.classList.toggle('active', isWaving);
-  }
 }
 
 /* ── 7. Scroll Listener ───────────────────────────────────────────── */
@@ -509,6 +528,13 @@ function animationLoop() {
       el.video.currentTime = state.currentFilmTime;
     }
   }
+
+  // Résumé sheet: only once the film itself shows the hands in place
+  const holding = state.activeSectionId === 'contact'
+    && window.innerWidth > 760
+    && el.video.currentTime >= 20.7;
+  el.filmWrap.classList.toggle('holding', holding);
+  document.getElementById('held-resume').classList.toggle('active', holding);
 
   // Shift video horizontally on desktop to keep character positioned relative to text
   if (window.innerWidth > 760) {

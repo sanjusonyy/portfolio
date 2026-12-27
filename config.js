@@ -48,7 +48,7 @@ window.CONFIG = {
      * - Clip 3 (7.34 - 11.01s): Sits down into chair (Experience)
      * - Clip 4 (11.01 - 14.68s): Desk slides in, typing on laptop (Work)
      * - Clip 5 (14.68 - 18.35s): Stands up and walks toward left (Skills)
-     * - Clip 6 (18.35 - 22.29s): Pulls down screen (Resume) & Waves (Contact)
+     * - Clip 6 (18.35 - 22.29s): Pulls down screen (Resume) & holds it (Contact)
      */
     segments: [
       // ── HERO (Clip 1) ──
@@ -80,10 +80,11 @@ window.CONFIG = {
       { t: [18.35, 19.60],h: 1.0, id: "resume",     label: "Résumé" },
       { t: [19.60, 19.60],h: 2.0, isHold: true },   // Hold: hands pull down imaginary screen, resume card drops
 
+      { t: [19.60, 20.40],h: 0.5 },                 // Pull-down finishes while the résumé card is still up
+
       // ── CONTACT (Clip 6 part 2) ──
-      { t: [19.60, 21.20],h: 0.8, id: "contact",    label: "Contact" },
-      { t: [21.20, 21.20],h: 2.0, isHold: true },   // Hold: character waves right hand with amber border frame
-      { t: [21.20, 22.29],h: 0.4 }
+      { t: [20.40, 20.90],h: 0.5, id: "contact",    label: "Contact" },
+      { t: [20.90, 20.90],h: 2.4, isHold: true }    // Hold: smiling, both hands gripping the résumé sheet (page ends here)
     ],
 
     // Stage shift keyframes (desktop translateX in vw)
@@ -98,8 +99,10 @@ window.CONFIG = {
       { time: 12.8,  shift: 16 },
       { time: 14.68, shift: -16 }, // Walks towards left, skills on right
       { time: 17.0,  shift: -16 },
-      { time: 18.35, shift: 0 },   // Centered for resume pull-down & wave
-      { time: 22.29, shift: 0 }
+      { time: 18.35, shift: 0 },   // Centered for resume pull-down
+      { time: 19.9,  shift: 0 },
+      { time: 20.7,  shift: 17 },  // Right of contact card, holding the résumé
+      { time: 22.29, shift: 17 }
     ]
   },
 
