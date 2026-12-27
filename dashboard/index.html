@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sanjeev Kumar portfolio dashboard</title>
+<meta name="claude:search" content="A personal portfolio for Sanjeev Kumar, a performance marketing manager, laid out like an ads account dashboard. Each job is a campaign row with a run-date bar that opens for details; results appear as before-and-after bar charts. Visitors can filter and search the jobs, read case studies and find contact details. Also called a resume site, CV page or interactive resume.">
+<meta name="description" content="Sanjeev Kumar, Performance Marketing Manager in New Delhi. 10+ years of work in Google Ads, GA4, SEO and e-commerce, shown as an ads dashboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0c1a1a);--ink:light-dark(#10201f,#eef5f3);--mute:light-dark(#546462,#a3b6b3);--line:light-dark(#d9e1df,#284040);
+--panel:light-dark(#eff5f2,#142727);--rail:light-dark(#0b3b3c,#061212);--teal:light-dark(#0d7680,#35a7b0);--was:light-dark(#aab8b5,#56706d);--coral:#ff7a59;--on:light-dark(#0a7a3c,#4fcf86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;display:grid;grid-template-columns:216px minmax(0,1fr)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.rail{background:var(--rail);color:#fff}
+.rail>div{position:sticky;top:0;padding:28px 16px;display:flex;flex-direction:column;gap:24px}
+.who{font-weight:800;font-size:19px;line-height:1.15;padding:0 12px;text-decoration:none}
+.rail nav{display:grid;gap:2px}
+.rail nav a{padding:10px 12px;min-height:44px;border-radius:8px;text-decoration:none;font-weight:500;color:#d3e4e1}
+.rail nav a:hover{background:#ffffff1a}.rail nav a[aria-current]{background:#ffffff24;color:#fff;font-weight:700}
+main{max-width:1240px;padding:0 clamp(16px,3.5vw,48px)}
+section{padding-block:clamp(28px,4vw,52px);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0;max-width:17ch;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px}
+h3{font-size:18px;line-height:1.25;margin:0}p{margin:0}
+.sub{color:var(--mute);max-width:68ch}
+.top{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:end}
+.role{font-weight:600;margin-bottom:10px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.go{background:var(--coral);border-color:var(--coral);color:#1c0d08}
+.kpis{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;margin-top:30px;background:var(--panel);border-radius:14px;overflow:hidden}
+.kpis div{padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.kpis div:first-child{background:var(--rail);color:#fff}
+.kpis b{font-size:clamp(30px,3.4vw,42px);line-height:1;letter-spacing:-.02em}.kpis div:first-child b{font-size:clamp(44px,5.6vw,68px)}
+.kpis span{font-size:14px;line-height:1.35}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 14px;align-items:center}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border:0;background:none;color:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--teal);color:light-dark(#fff,#061212)}.seg button:focus-visible{outline-offset:-3px}
+input{font:inherit;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;flex:1 1 200px;max-width:320px}
+.row,.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.7fr) minmax(0,1.15fr) 20px;gap:20px;align-items:center}
+.head{font-size:14px;color:var(--mute);font-weight:600;padding:8px 0;border-bottom:1.5px solid var(--ink)}
+.axis{position:relative;height:20px}.axis span{position:absolute;font-variant-numeric:tabular-nums}
+#jobs details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.row{padding:13px 0}.row:hover{background:var(--panel)}
+.row strong{display:block;line-height:1.3}.row small,.dates{font-size:14px;color:var(--mute);display:block}
+.st{font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;color:var(--mute)}.st i{width:9px;height:9px;border-radius:50%;border:2px solid var(--mute)}
+.st.live{color:var(--on)}.st.live i{background:var(--on);border-color:var(--on)}
+.track{position:relative;height:16px;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.track i{position:absolute;inset-block:0;border-radius:4px;background:var(--teal)}.live .track i{background:var(--coral)}
+.res{font-weight:600;line-height:1.35}
+.chev{width:10px;height:10px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}details[open]>summary .chev{transform:rotate(225deg)}
+.more{padding:4px 0 22px;columns:2;column-gap:40px;margin:0;padding-left:20px}.more li{break-inside:avoid;margin-bottom:8px;padding-left:2px}
+.none{padding:18px 0;color:var(--mute)}
+.charts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:22px}
+figure{margin:0;background:var(--panel);border-radius:14px;padding:20px 22px;grid-column:span 2;display:flex;flex-direction:column;gap:14px}
+figure.w{grid-column:span 3}
+figcaption{font-size:14px;color:var(--mute);line-height:1.4;margin-top:auto}
+.g{display:grid;gap:6px}.g>b{font-size:15px}
+.b{display:grid;grid-template-columns:var(--lab,64px) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.b div{display:flex;align-items:center;gap:8px}.b i{height:20px;border-radius:0 4px 4px 0;background:var(--teal);flex:none}.b.was i{background:var(--was)}.b em{font-style:normal;font-weight:700;white-space:nowrap}
+.share{display:flex;gap:2px;height:28px}.share i{font-style:normal;border-radius:4px;background:var(--teal);color:light-dark(#fff,#061212);font-weight:700;font-size:14px;line-height:28px;padding-left:10px}.share i+i{background:var(--was);color:#10201f}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--teal);margin-right:7px}.key span+span::before{background:var(--was)}
+#cases details{border-top:1px solid var(--line)}#cases details:last-child{border-bottom:1px solid var(--line)}
+#cases summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:20px;align-items:center;padding:16px 0}#cases small{color:var(--mute);font-size:14px}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;padding-bottom:24px}.case h4{margin:0 0 4px;font-size:15px}
+.nums{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0}.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.nums dd{margin:0;font-weight:800;font-size:22px;line-height:1.2}.nums dt{font-size:14px;color:var(--mute);line-height:1.35}
+.case p.n{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.kw{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px 28px;padding:16px 0;border-top:1px solid var(--line)}.kw ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.kw li{background:var(--panel);border-radius:6px;padding:4px 11px;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px 48px}.two ul{list-style:none;margin:14px 0 0;padding:0}.two li{padding:12px 0;border-top:1px solid var(--line)}.two li b{display:block;line-height:1.35}.two li span{color:var(--mute);font-size:15px}
+.about p+p{margin-top:12px}.about{max-width:70ch;margin-top:14px}
+.end{background:var(--rail);color:#fff;border-radius:18px;margin-block:clamp(28px,4vw,52px);padding:clamp(24px,4vw,48px);border:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-items:end}
+.end h2{font-size:clamp(30px,3.6vw,44px)}.end p{color:#d3e4e1;margin-top:12px}.end dl{margin:0;display:grid;gap:12px}.end dt{font-size:14px;color:#d3e4e1}.end dd{margin:0;font-weight:600;overflow-wrap:anywhere}.end dd a{display:inline-block;padding:4px 0}
+@media(max-width:1000px){body{display:block}.rail{position:sticky;top:0;z-index:5}.rail>div{padding:10px 16px 6px;gap:4px}.who{padding:0;font-size:17px}.rail nav{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:8px}.rail nav a{flex:none;padding:10px 12px}html{scroll-padding-top:104px}figure,figure.w{grid-column:span 3}}
+@media(max-width:680px){.kpis{grid-template-columns:1fr 1fr}.kpis div:first-child{grid-column:1/-1}.kpis div:last-child{grid-column:1/-1}.head{display:none}.row{grid-template-columns:minmax(0,1fr) 20px;gap:8px 12px}.row>*{grid-column:1}.row .chev{grid-area:1/2}.more{columns:1}figure,figure.w{grid-column:1/-1}.case,.two,.end,.kw{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:1fr 1fr}input{max-width:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="rail"><div>
+<a class="who" href="#overview">Sanjeev Kumar</a>
+<nav aria-label="Sections"><a href="#overview">Overview</a><a href="#campaigns">Campaigns</a><a href="#results">Results</a><a href="#cases">Case studies</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+<section id="overview">
+<div class="top"><div><p class="role">Performance Marketing Manager, New Delhi</p><h1>I turn marketing data into measurable business growth.</h1></div>
+<div class="acts"><a class="btn go" href="#contact">Contact me</a><a class="btn" href="https://sanjusonyy.github.io/portfolio/media/resume.pdf">Open résumé</a></div></div>
+<div class="kpis">
+<div><b>~125%</b><span>growth in paid leads at Avanta, FY 2023-24 to FY 2025-26</span></div>
+<div><b>~26%</b><span>lower cost per lead over the same period</span></div>
+<div><b>₹35L+</b><span>annual ad budget managed today</span></div>
+<div><b>10+</b><span>years in digital marketing, since 2015</span></div>
+</div>
+</section>
+<section id="campaigns">
+<h2>Every job, run as a campaign</h2><p class="sub">Bars show when each role ran. Open a row to see the work behind it.</p>
+<div class="bar"><div class="seg" role="group" aria-label="Filter by status"><button id="f-all" data-f="all" aria-pressed="true">All</button><button id="f-live" data-f="live" aria-pressed="false">Active</button><button id="f-done" data-f="done" aria-pressed="false">Completed</button></div>
+<input id="q" type="search" placeholder="Search, e.g. Shopify" aria-label="Search jobs"></div>
+<div class="head"><span>Campaign</span><div class="axis" id="axis" aria-hidden="true"></div><span>Headline result</span><span></span></div>
+<div id="jobs"></div><p class="none" id="none" role="status" hidden>No job matches that search.</p>
+</section>
+<section id="results">
+<h2>What changed while I ran the ads</h2><p class="sub">Start and end figures only. Nothing in between is estimated.</p>
+<div class="charts" id="charts"></div>
+</section>
+<section id="cases"><h2>Case studies</h2><p class="sub" style="margin-bottom:18px">The problem, what I did and what came of it.</p><div id="caselist"></div></section>
+<section id="skills"><h2>Skills, grouped like ad groups</h2><div id="kw" style="margin-top:18px"></div></section>
+<section id="about"><h2>About me</h2><div class="about" id="ab"></div>
+<div class="two" style="margin-top:36px"><div><h3>Certifications</h3><ul id="cert"></ul></div><div><h3>Education</h3><ul id="edu"></ul></div></div></section>
+<section class="end" id="contact"><div><h2>Let's build something that grows.</h2><p>Have a marketing challenge, a growth opportunity or an interesting project? Let's connect.</p></div>
+<dl><div><dt>Email</dt><dd><a href="mailto:sanjjeevkr@gmail.com">sanjjeevkr@gmail.com</a></dd></div><div><dt>Phone</dt><dd><a href="tel:+918178440551">+91 8178440551</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sanjeevkumar-performance-marketing">linkedin.com/in/sanjeevkumar-performance-marketing</a></dd></div></dl></section>
+</main>
+<script>
+{
+/* Facts copied from the main portfolio's config.js */
+const D={
+ "jobs": [
+  {
+   "role": "Online Marketing Manager",
+   "company": "Avanta Business Centre Pvt Ltd",
+   "location": "New Delhi",
+   "period": "May 2023 – Present",
+   "achievements": [
+    "Run online marketing for a serviced office and coworking brand across seven Delhi NCR business centre locations.",
+    "Lead a team of 6 across SEO, content, design, social and PPC support, reporting directly to the CEO.",
+    "Manage a ₹35L+ annual ad budget, mostly on Google Ads.",
+    "Grew paid leads by about 125% and cut cost per lead by about 26% (FY 2023-24 to FY 2025-26).",
+    "Audited 60 Google Ads campaigns, moved budget to proven campaigns, restructured the account, cleaned up search terms and changed the bidding strategy.",
+    "Identified approximately ₹2.5 lakh in wasted advertising spend and consolidated campaigns from 12 to 7 based on cost-per-lead performance.",
+    "In one 46-day period, the account generated 170 form leads from ₹4.7 lakh in advertising spend.",
+    "Connaught Place Search campaigns achieved a 12.6% CTR and ₹1,805 cost per lead; Eros Tower Performance Max achieved ₹1,092 cost per lead.",
+    "Set up conversion tracking, filtered spam leads out of the CRM and started weekly lead quality reviews with sales.",
+    "Analysed 2,900+ CRM leads and 600+ opportunities, showing that Google drives lead volume while the sales hotline contributed 75% of revenue.",
+    "Rolled out JSON-LD structured data across avanta.co.in and rebuilt the location landing pages for Google and AI search (AEO).",
+    "A/B test ad copy and landing page versions.",
+    "Run LinkedIn and Meta for awareness and YouTube for remarketing, and train the team on tools and process."
+   ]
+  },
+  {
+   "role": "Digital Marketing Specialist",
+   "company": "Poppy Seed Communication",
+   "location": "Delhi",
+   "period": "November 2021 – May 2023",
+   "achievements": [
+    "Managed 7 to 10 client accounts at a time, with about ₹10L to ₹25L a month in ad spend (est.).",
+    "Ran lead generation for real estate and hospital clients, and ad campaigns plus Amazon, Flipkart and Shopify store work for e-commerce clients.",
+    "Was given more accounts over time and worked on a pitch that won the agency a new client.",
+    "Briefed designers and copywriters on ad creatives and wrote performance reports and recommendations for clients."
+   ]
+  },
+  {
+   "role": "Digital Marketing Specialist",
+   "company": "Berkowits Hair & Skin Clinics",
+   "location": "Delhi",
+   "period": "January 2020 – October 2021",
+   "achievements": [
+    "Ran PPC and social campaigns for hair transplant and hair loss treatments and doubled hair transplant leads, from 100 to 200 a year.",
+    "Ran e-commerce for the clinic's hair and care products on Shopify, Amazon and Flipkart and improved ROAS from 1.2x to 2x.",
+    "Ran YouTube campaigns and tracked social, web and campaign performance to improve conversion rates."
+   ]
+  },
+  {
+   "role": "Digital Marketing Executive",
+   "company": "First GPP Real Estate",
+   "location": "Dubai",
+   "period": "January 2019 – December 2019",
+   "achievements": [
+    "Generated property buyer and investor leads through PPC, SEO and social media.",
+    "Built and managed the company website on WordPress, with regular SEO audits and site speed improvements.",
+    "Ran email campaigns on Mailchimp and HubSpot."
+   ]
+  },
+  {
+   "role": "Digital Marketing Executive",
+   "company": "Himalayan Trips LLP",
+   "location": "Shimla",
+   "period": "July 2018 – January 2019",
+   "achievements": [
+    "Ran Google Ads and Facebook lead generation for tour packages and grew leads from 300 to 500 a quarter.",
+    "Reviewed lead quality with the sales team and tightened targeting based on their feedback.",
+    "Ran YouTube campaigns and managed social media, the WordPress site, landing pages, on-page SEO and link building."
+   ]
+  },
+  {
+   "role": "Digital Marketing Executive",
+   "company": "Spotflik",
+   "location": "Delhi",
+   "period": "February 2018 – June 2018",
+   "achievements": []
+  },
+  {
+   "role": "Freelance Digital Marketer",
+   "company": "Self-employed",
+   "location": "Delhi",
+   "period": "January 2017 – January 2018",
+   "achievements": [
+    "Digital marketing for small businesses."
+   ]
+  },
+  {
+   "role": "Online Media Consultant",
+   "company": "Vivo Infosys Pvt Ltd",
+   "location": "Delhi",
+   "period": "July 2015 – December 2016",
+   "achievements": [
+    "Managed the company website, social media and on-page and off-page SEO."
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "title": "Reducing Wasted Ad Spend Through Campaign Restructuring",
+   "client": "Avanta Business Centre",
+   "challenge": "The advertising account needed better budget allocation and campaign efficiency across multiple high-value Delhi NCR locations.",
+   "strategy": "Audited 60 Google Ads campaigns, identified approximately ₹2.5 lakh in wasted spend, consolidated campaigns from 12 to 7 based on cost-per-lead performance, and focused budget on high-performing clusters.",
+   "results": [
+    {
+     "metric": "~125%",
+     "label": "Growth in Paid Leads"
+    },
+    {
+     "metric": "~26%",
+     "label": "Lower Cost Per Lead"
+    },
+    {
+     "metric": "60",
+     "label": "Campaigns Audited"
+    },
+    {
+     "metric": "₹2.5 Lakh",
+     "label": "Wasted Spend Identified"
+    }
+   ],
+   "periodNote": "Lead and cost-per-lead results: FY 2023-24 to FY 2025-26"
+  },
+  {
+   "title": "Location-Wise Performance Marketing",
+   "client": "Avanta Business Centre",
+   "challenge": "Optimising disparate location dynamics across Delhi NCR with tailored Search and Performance Max strategies.",
+   "strategy": "Segmented bidding by hyper-local intent and deployed dedicated PMax assets to capitalise on commercial office search demand.",
+   "results": [
+    {
+     "metric": "12.6%",
+     "label": "Connaught Place CTR"
+    },
+    {
+     "metric": "₹1,805",
+     "label": "Connaught Place CPL"
+    },
+    {
+     "metric": "₹1,092",
+     "label": "Eros Tower PMax CPL"
+    },
+    {
+     "metric": "7 Locations",
+     "label": "Delhi NCR Coverage"
+    }
+   ],
+   "periodNote": "Results from specific campaign period, not lifetime results."
+  },
+  {
+   "title": "Understanding What Actually Drives Revenue",
+   "client": "Avanta Business Centre",
+   "challenge": "High lead volume did not uniformly correlate with closed deals. Marketing needed full revenue attribution.",
+   "strategy": "Analysed 2,900+ CRM leads and 600+ sales opportunities over a full year to cross-reference acquisition channels against closed sales values.",
+   "results": [
+    {
+     "metric": "2,900+",
+     "label": "CRM Leads Analysed"
+    },
+    {
+     "metric": "600+",
+     "label": "Opportunities Evaluated"
+    },
+    {
+     "metric": "Top Volume",
+     "label": "Google PPC Leads"
+    },
+    {
+     "metric": "75%",
+     "label": "Revenue from Sales Hotline"
+    }
+   ],
+   "periodNote": "12-month full-funnel CRM attribution study"
+  },
+  {
+   "title": "Building Stronger Organic Search Visibility",
+   "client": "Avanta Business Centre",
+   "challenge": "Enhancing organic discovery for prime serviced office terms while preparing pages for generative AI search engines.",
+   "strategy": "Implemented comprehensive JSON-LD structured data, rebuilt blog and regional location hubs, and coded bespoke conversion-focused HTML/CSS landing pages.",
+   "results": [
+    {
+     "metric": "JSON-LD",
+     "label": "Structured Data Deployed"
+    },
+    {
+     "metric": "AI-Ready",
+     "label": "Optimised for Answer Engines"
+    },
+    {
+     "metric": "Custom Code",
+     "label": "HTML/CSS Landing Pages"
+    },
+    {
+     "metric": "Full Audit",
+     "label": "On-Page & Technical Revamp"
+    }
+   ],
+   "periodNote": "Ongoing organic search infrastructure"
+  },
+  {
+   "title": "Growing E-commerce Through Integrated Digital Marketing",
+   "client": "Berkowits Hair & Skin Clinic & Poppy Seed Communication",
+   "challenge": "Scaling multi-channel retail across direct-to-consumer storefronts and major e-commerce marketplaces simultaneously.",
+   "strategy": "Integrated Shopify store administration with Amazon Seller Central and Flipkart marketplace accounts. Synchronised Google Ads product campaigns and Meta paid social.",
+   "results": [
+    {
+     "metric": "1.2x → 2x",
+     "label": "E-commerce ROAS (Berkowits)"
+    },
+    {
+     "metric": "100 → 200",
+     "label": "Hair Transplant Leads a Year (Berkowits)"
+    },
+    {
+     "metric": "7 to 10",
+     "label": "Client Accounts at a Time (Poppy Seed)"
+    },
+    {
+     "metric": "3 Platforms",
+     "label": "Shopify, Amazon & Flipkart"
+    }
+   ],
+   "periodNote": "Multi-client e-commerce operations"
+  }
+ ],
+ "skills": [
+  {
+   "items": [
+    "Google Ads",
+    "Search Campaigns",
+    "Performance Max",
+    "Display Advertising",
+    "Remarketing",
+    "Meta Ads",
+    "Facebook Ads",
+    "Instagram Ads",
+    "LinkedIn Ads",
+    "Amazon Ads",
+    "YouTube Ads",
+    "Bid Management",
+    "Budget Optimisation",
+    "Keyword Management",
+    "Negative Keywords"
+   ]
+  },
+  {
+   "items": [
+    "Google Analytics 4 (GA4)",
+    "Google Tag Manager",
+    "Google Search Console",
+    "Conversion Tracking",
+    "Marketing Attribution",
+    "CRM Analysis",
+    "HubSpot",
+    "Data Studio",
+    "Google Sheets Reporting"
+   ]
+  },
+  {
+   "items": [
+    "Technical SEO",
+    "On-Page SEO",
+    "Structured Data",
+    "JSON-LD Schema",
+    "WordPress",
+    "HTML",
+    "CSS",
+    "Landing Page Development",
+    "Conversion Rate Optimisation (CRO)",
+    "Off-Page SEO",
+    "SEO Audits",
+    "AI Search Optimisation (AEO)",
+    "A/B Testing",
+    "Link Building"
+   ]
+  },
+  {
+   "items": [
+    "Shopify",
+    "Amazon Seller Central",
+    "Flipkart Seller Accounts",
+    "E-commerce Advertising",
+    "Product Listing Optimisation"
+   ]
+  },
+  {
+   "items": [
+    "Lead Generation",
+    "Digital Marketing Strategy",
+    "Team Leadership",
+    "Budget Planning",
+    "Email Marketing",
+    "Mailchimp",
+    "Social Media Marketing",
+    "Canva",
+    "Marketing Reporting",
+    "Campaign Management"
+   ]
+  }
+ ],
+ "about": [
+  "I have been in digital marketing since 2015. Today I run online marketing at Avanta Business Centre, a serviced office and coworking brand in Delhi NCR, where I manage a ₹35L+ annual ad budget, lead a team of 6 and report directly to the CEO.",
+  "What I do best: Google Ads lead generation, conversion tracking, landing pages that convert and a clean line from ad spend to sales. I judge every channel by the qualified leads it brings in, not by clicks.",
+  "In 2018, I ran Google and Facebook ads for a travel company in Shimla, and leads went from 300 to 500 a quarter. It was the first campaign I saw turn into real enquiries, and it is why I stayed in performance marketing.",
+  "I have worked across multiple industries, including serviced offices, real estate, healthcare, beauty and e-commerce.",
+  "I am currently exploring marketing automation and AI-powered marketing tools."
+ ],
+ "certs": [
+  {
+   "name": "Google AdWords Search Certification",
+   "issuer": "Google",
+   "badge": "Search Certified"
+  },
+  {
+   "name": "Google AdWords Fundamentals",
+   "issuer": "Google",
+   "badge": "Fundamentals"
+  },
+  {
+   "name": "Certified Digital Marketing Consultant",
+   "issuer": "Digiperform, Delhi",
+   "badge": "Consultant"
+  },
+  {
+   "name": "Certified Digital Marketing Executive",
+   "badge": "Executive"
+  }
+ ],
+ "edu": [
+  {
+   "degree": "Master of Computer Applications (MCA)",
+   "institution": "Chandigarh University (June 2024 – April 2026)"
+  },
+  {
+   "degree": "Bachelor of Computer Applications (BCA), Computer Science",
+   "institution": "Jaipur Engineering College and Research Centre (JECRC)"
+  }
+ ]
+};
+/* One headline per job, in the same order as D.jobs */
+const HEAD=['~125% more paid leads, ~26% lower cost per lead','7 to 10 client accounts at a time','ROAS from 1.2x to 2x','Property leads from PPC, SEO and social','Leads from 300 to 500 a quarter','','Marketing for small businesses','Website, social media and SEO'];
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const M='January February March April May June July August September October November December'.split(' ');
+const now=new Date(),T=(s,end)=>{if(s==='Present')return now.getFullYear()+(now.getMonth()+1)/12;const[m,y]=s.split(' ');return +y+(M.findIndex(x=>x.startsWith(m))+(end?1:0))/12};
+const A=2015,Z=now.getFullYear()+1,P=v=>(v-A)/(Z-A)*100;
+let ax='';for(let y=A;y<Z;y+=2)ax+=`<span style="left:${P(y)}%">${y}</span>`;$('axis').innerHTML=ax;
+$('jobs').innerHTML=D.jobs.map((j,i)=>{const[a,b]=j.period.split(' – '),s=T(a),e=T(b,1),live=b==='Present';
+return `<details data-s="${live?'live':'done'}" class="${live?'live':''}"${i?'':' open'}><summary class="row"><div><strong>${E(j.company)}</strong><small>${E(j.role)}, ${E(j.location)}</small><span class="st ${live?'live':''}"><i></i>${live?'Active':'Completed'}</span></div><div><div class="track"><i style="left:${P(s)}%;width:${P(e)-P(s)}%"></i></div><span class="dates">${E(a)} to ${live?'present':E(b)}</span></div><div class="res">${E(HEAD[i])}</div><span class="chev"></span></summary>${j.achievements.length?`<ul class="more">${j.achievements.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:'<p class="none">Role and dates only.</p>'}</details>`}).join('');
+let f='all';const rows=[...$('jobs').children],go=()=>{const q=$('q').value.trim().toLowerCase();let n=0;rows.forEach(r=>{const ok=(f==='all'||r.dataset.s===f)&&r.textContent.toLowerCase().includes(q);r.hidden=!ok;n+=ok});$('none').hidden=n>0};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));go()});$('q').oninput=go;
+/* bars: [label, value, printed value, is starting figure] ; max sets the scale */
+const bars=(t,max,r)=>`<div class="g">${t?`<b>${t}</b>`:''}${r.map(([l,v,p,w])=>`<div class="b${w?' was':''}"><span>${l}</span><div><i style="width:calc((100% - 74px)*${v/max})"></i><em>${p}</em></div></div>`).join('')}</div>`;
+const fig=(c,h,b,n,s='')=>`<figure class="${c}" style="${s}"><h3>${h}</h3>${b}<figcaption>${n}</figcaption></figure>`;
+$('charts').innerHTML=[
+fig('w','Avanta: more leads, each one cheaper',bars('Paid leads',225,[['2023-24',100,'100',1],['2025-26',225,'~225']])+bars('Cost per lead',225,[['2023-24',100,'100',1],['2025-26',74,'~74']]),'Indexed so FY 2023-24 = 100. Based on about 125% growth in paid leads and about 26% lower cost per lead.'),
+fig('w','Avanta: the hotline brings in most of the revenue','<div class="share" role="img" aria-label="Sales hotline 75%, all other sources 25%"><i style="width:75%">75%</i><i style="width:25%">25%</i></div><div class="key"><span>Sales hotline</span><span>All other sources</span></div><p>Google drives lead volume, but the phone line drives sales. More leads do not always mean more revenue.</p>','Share of revenue, from 2,900+ CRM leads and 600+ opportunities over 12 months.'),
+fig('','Himalayan Trips: leads a quarter',bars('',500,[['Before',300,'300',1],['After',500,'500']]),'Google Ads and Facebook lead generation for tour packages, 2018 to 2019.'),
+fig('','Berkowits: hair transplant leads a year',bars('',200,[['Before',100,'100',1],['After',200,'200']]),'PPC and social campaigns, 2020 to 2021.'),
+fig('','Berkowits: e-commerce ROAS',bars('',2,[['Before',1.2,'1.2x',1],['After',2,'2x']]),'Shopify, Amazon and Flipkart, 2020 to 2021.'),
+fig('w','Avanta: cost per lead by campaign',bars('',1805,[['Connaught Place, Search',1805,'₹1,805'],['Eros Tower, PMax',1092,'₹1,092']]),'From a specific campaign period, not lifetime results. Connaught Place Search also reached a 12.6% CTR.','--lab:112px'),
+fig('w','Avanta: fewer campaigns, less waste',bars('Campaigns after consolidation',12,[['Before',12,'12',1],['After',7,'7']]),'Consolidated on cost-per-lead performance, with about ₹2.5 lakh of wasted spend identified.')].join('');
+$('caselist').innerHTML=D.cases.map(c=>`<details><summary><div><h3>${E(c.title)}</h3><small>${E(c.client)}</small></div><span class="chev"></span></summary><div class="case"><div><h4>Challenge</h4><p>${E(c.challenge)}</p></div><div><h4>What I did</h4><p>${E(c.strategy)}</p></div><dl class="nums">${c.results.map(r=>`<div><dt>${E(r.label)}</dt><dd>${E(r.metric)}</dd></div>`).join('')}</dl><p class="n">${E(c.periodNote)}</p></div></details>`).join('');
+$('kw').innerHTML=['Paid advertising','Tracking and analytics','SEO and web development','E-commerce','Marketing and management'].map((n,i)=>`<div class="kw"><h3>${n}</h3><ul>${D.skills[i].items.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div>`).join('');
+$('ab').innerHTML=D.about.map(p=>`<p>${E(p)}</p>`).join('');
+$('cert').innerHTML=D.certs.map(c=>`<li><b>${E(c.name)}</b><span>${E(c.issuer||'')}</span></li>`).join('');
+$('edu').innerHTML=D.edu.map(c=>`<li><b>${E(c.degree)}</b><span>${E(c.institution)}</span></li>`).join('');
+const nav=[...document.querySelectorAll('.rail nav a')],mark=()=>{let k=nav[0];nav.forEach(a=>{if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.35)k=a});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=nav[nav.length-1];nav.forEach(a=>a===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});mark();
+}
+</script>
+</body>
+</html>
