@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- SEO & Open Graph Metadata -->
+  <title>Sanjeev Kumar — Performance Marketing Manager</title>
+  <meta name="description" content="Sanjeev Kumar — Performance Marketing Manager with 10+ years of experience turning marketing data into measurable business growth across Google Ads, Meta Ads, GA4, and SEO." />
+  <meta name="keywords" content="Sanjeev Kumar, Performance Marketing Manager, Google Ads, GA4, SEO, Meta Ads, Delhi NCR, Performance Marketing" />
+  <meta name="author" content="Sanjeev Kumar" />
+  <meta name="theme-color" content="#000000" />
+
+  <meta property="og:title" content="Sanjeev Kumar — Performance Marketing Manager" />
+  <meta property="og:description" content="I turn marketing data into measurable business growth. 10+ years scaling digital revenue." />
+  <meta property="og:image" content="media/poster.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Fonts & Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="media/poster.jpg" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <!-- Minimal Fixed Top Navigation -->
+  <header id="top-nav" role="banner">
+    <a href="#hero" class="nav-brand" aria-label="Sanjeev Kumar Home">SANJEEV KUMAR</a>
+    <nav aria-label="Main Navigation">
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active" data-section="hero">HOME</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">ABOUT</a></li>
+        <li><a href="#experience" class="nav-link" data-section="experience">EXPERIENCE</a></li>
+        <li><a href="#work" class="nav-link" data-section="work">WORK</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">SKILLS</a></li>
+        <li><a href="#resume" class="nav-link" data-section="resume">RÉSUMÉ</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">CONTACT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Preload Screen (Name, Thin Bar, Percentage) -->
+  <div id="loader" role="status" aria-live="polite">
+    <span id="loader-name">SANJEEV KUMAR</span>
+    <span id="loader-title">PERFORMANCE MARKETING MANAGER</span>
+    <div id="loader-bar-wrap" aria-hidden="true">
+      <div id="loader-bar"></div>
+    </div>
+    <span id="loader-pct" aria-label="Loading percentage">0%</span>
+  </div>
+
+  <!-- Fixed Full-Screen Film Stage (Pure Black Background) -->
+  <div id="stage" aria-hidden="true">
+    <div id="film-wrap">
+      <video
+        id="film-video"
+        poster="media/poster.jpg"
+        preload="auto"
+        muted
+        playsinline
+        webkit-playsinline
+        disablepictureinpicture
+        disableremoteplayback
+        tabindex="-1"
+      ></video>
+      <!-- Amber Rounded Frame highlighting character in waving scene -->
+      <div id="character-amber-frame" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Scroll-Driven Content Overlay Layer -->
+  <main id="content"></main>
+
+  <!-- Scroll To Begin Indicator -->
+  <div id="scroll-hint" aria-hidden="true">
+    <span class="scroll-hint-label">SCROLL</span>
+    <div class="scroll-indicator-mouse">
+      <div class="scroll-indicator-dot"></div>
+    </div>
+  </div>
+
+  <!-- Decoupled Configuration & Engine -->
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
